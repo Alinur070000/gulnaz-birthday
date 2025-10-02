@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения от Отчаянных Домохозяек!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .birthday-girl {
+            color: #ff6b6b;
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #764ba2;
+        }
+
+        .character-card.active {
+            border-color: #ff6b6b;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            transform: scale(1.05);
+        }
+
+        .character-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 5px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+
+        .character-card:hover .character-photo {
+            border-color: #ff6b6b;
+            transform: rotate(5deg);
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .character-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .greeting-section {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .greeting-section.active {
+            display: block;
+        }
+
+        .greeting-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin: 20px auto;
+            border: 6px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .greeting-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #333;
+            margin: 20px 0;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .greeting-signature {
+            font-style: italic;
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+
+        .close-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ff6b6b;
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff6b6b;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #764ba2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .character-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .birthday-girl {
+                font-size: 1.6em;
+            }
+            
+            .greeting-photo {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>С Днем Рождения!</h1>
+        <div class="subtitle">Поздравления от героинь "Отчаянных домохозяек"</div>
+        <div class="birthday-girl">Гульназ!</div>
+
+        <div class="character-grid">
+            <!-- Сьюзан Майер -->
+            <div class="character-card" onclick="showGreeting('susan')">
+                <img src="https://posmotreli.su/var/www/html/images/thumb/Susanmayer.jpg/300px-Susanmayer.jpg" alt="Сьюзан Майер" class="character-photo" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="character-name">Сьюзан Майер</div>
+                <div class="character-description">Романтичная и неуклюжая, всегда верит в чудеса</div>
+            </div>
+
+            <!-- Линетт Скаво -->
+            <div class="character-card" onclick="showGreeting('lynette')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRpcYl_yEiF7crJA7h6KM59xXxgQkvc9crIVWLl3n9SnKekQKZhpRVbFNLiaOwbEmqyzm871vOHkNr4g6YV1Ain__7OtALmKZtuAGVEg" alt="Линетт Скаво" class="character-photo" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="character-name">Линетт Скаво</div>
+                <div class="character-description">Сильная мать, которая знает цену настоящей дружбе</div>
+            </div>
+
+            <!-- Бри Ван де Камп -->
+            <div class="character-card" onclick="showGreeting('bree')">
+                <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRrrcSbaRd0E7W3QnoKpW2Lq9XZMTluS5M-ehL6-82mIPALf4lBawehu3zGh_c0jGq8GUd1QvOnFFWZzofmHlUBmb17uD28_NlsOcMgDy4" alt="Бри Ван де Камп" class="character-photo" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="character-name">Бри Ван де Камп</div>
+                <div class="character-description">Идеальная хозяйка с безупречным вкусом</div>
+            </div>
+
+            <!-- Габриэль Солис -->
+            <div class="character-card" onclick="showGreeting('gabrielle')">
+                <img src="https://psyh.info/wp-content/uploads/2023/07/32535.jpg" alt="Габриэль Солис" class="character-photo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="character-name">Габриэль Солис</div>
+                <div class="character-description">Стильная и страстная, обожает праздники</div>
+            </div>
+
+            <!-- Эди Бритт -->
+            <div class="character-card" onclick="showGreeting('edie')">
+                <img src="https://i.redd.it/5gnyw2fjqwwc1.jpeg" alt="Эди Бритт" class="character-photo" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                <div class="character-name">Эди Бритт</div>
+                <div class="character-description">Независимая и уверенная в себе</div>
+            </div>
+        </div>
+
+        <!-- Поздравление Сьюзан -->
+        <div id="susan-greeting" class="greeting-section">
+            <img src="https://posmotreli.su/var/www/html/images/thumb/Susanmayer.jpg/300px-Susanmayer.jpg" alt="Сьюзан Майер" class="greeting-photo" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            <div class="greeting-text">
+                Дорогая Гульназ! Знаешь, жизнь иногда бывает такой же непредсказуемой, как мои кулинарные эксперименты! 
+                Но в твой день рождения я желаю тебе только самых сладких моментов и романтических приключений. 
+                Пусть каждый твой день будет наполнен любовью, смехом и маленькими чудесами!<br><br>
+                Помни, что самые лучшие истории начинаются с веры в невозможное. Будь смелой в своих мечтах!
+            </div>
+            <div class="greeting-signature">С любовью, Сьюзан Майер</div>
+            <button class="close-btn" onclick="hideGreetings()">Закрыть</button>
+        </div>
+
+        <!-- Поздравление Линетт -->
+        <div id="lynette-greeting" class="greeting-section">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRpcYl_yEiF7crJA7h6KM59xXxgQkvc9crIVWLl3n9SnKekQKZhpRVbFNLiaOwbEmqyzm871vOHkNr4g6YV1Ain__7OtALmKZtuAGVEg" alt="Линетт Скаво" class="greeting-photo" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            <div class="greeting-text">
+                Гульназ, поздравляю! Как мать четверых детей, я знаю: настоящая роскошь - это возможность 
+                посвятить время себе. В твой день рождения желаю тебе найти время для мечтаний, 
+                смелых целей и, конечно, для маленьких радостей жизни.<br><br>
+                Пусть у тебя всегда будет энергия для новых свершений и мудрость ценить каждый момент. 
+                Ты заслуживаешь самого лучшего!
+            </div>
+            <div class="greeting-signature">С наилучшими пожеланиями, Линетт Скаво</div>
+            <button class="close-btn" onclick="hideGreetings()">Закрыть</button>
+        </div>
+
+        <!-- Поздравление Бри -->
+        <div id="bree-greeting" class="greeting-section">
+            <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRrrcSbaRd0E7W3QnoKpW2Lq9XZMTluS5M-ehL6-82mIPALf4lBawehu3zGh_c0jGq8GUd1QvOnFFWZzofmHlUBmb17uD28_NlsOcMgDy4" alt="Бри Ван де Камп" class="greeting-photo" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            <div class="greeting-text">
+                Дорогая Гульназ! В твой особенный день я желаю, чтобы всё в твоей жизни было 
+                так же безупречно, как моя сервировка стола. Пусть каждый день приносит тебе 
+                гармонию, изысканные моменты и людей, которые ценят твоё совершенство.<br><br>
+                Пусть твой дом всегда будет полон любви, а сердце - тепла. И помни: возраст - это как хорошее вино, 
+                с годами он только улучшается!
+            </div>
+            <div class="greeting-signature">Искренне ваша, Бри Ван де Камп</div>
+            <button class="close-btn" onclick="hideGreetings()">Закрыть</button>
+        </div>
+
+        <!-- Поздравление Габриэль -->
+        <div id="gabrielle-greeting" class="greeting-section">
+            <img src="https://psyh.info/wp-content/uploads/2023/07/32535.jpg" alt="Габриэль Солис" class="greeting-photo" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            <div class="greeting-text">
+                Гульназ, с днем рождения! Желаю тебе всегда оставаться такой же ослепительной, 
+                как бриллианты в моей шкатулке. Пусть твоя жизнь будет полна роскоши, страсти 
+                и красивых нарядов!<br><br>
+                Пусть каждый твой день будет похож на праздник, а в твоем гардеробе никогда не будет места для скуки. 
+                Помни: ты заслуживаешь всего самого лучшего, и не соглашайся ни на что меньшее. Будь счастлива, дорогая!
+            </div>
+            <div class="greeting-signature">Страстно твоя, Габриэль Солис</div>
+            <button class="close-btn" onclick="hideGreetings()">Закрыть</button>
+        </div>
+
+        <!-- Поздравление Эди -->
+        <div id="edie-greeting" class="greeting-section">
+            <img src="https://i.redd.it/5gnyw2fjqwwc1.jpeg" alt="Эди Бритт" class="greeting-photo" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            <div class="greeting-text">
+                Ну что, Гульназ, с днем рождения! Знаешь, жизнь слишком коротка, чтобы 
+                быть скромной. Желаю тебе смелости брать от жизни всё, страсти в каждом дне 
+                и мужчин, которые будут сходить по тебе с ума!<br><br>
+                Пусть твоя жизнь будет такой же яркой, как моя помада, и такой же незабываемой, как лучшие романы. 
+                Будь яркой, будь смелой, будь неотразимой - ты этого достойна!
+            </div>
+            <div class="greeting-signature">С огоньком, Эди Бритт</div>
+            <button class="close-btn" onclick="hideGreetings()">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        function showGreeting(character) {
+            // Скрываем все поздравления
+            const allGreetings = document.querySelectorAll('.greeting-section');
+            allGreetings.forEach(greeting => {
+                greeting.classList.remove('active');
+            });
+
+            // Показываем выбранное поздравление
+            const selectedGreeting = document.getElementById(character + '-greeting');
+            selectedGreeting.classList.add('active');
+
+            // Создаем конфетти
+            createConfetti();
+        }
+
+        function hideGreetings() {
+            const allGreetings = document.querySelectorAll('.greeting-section');
+            allGreetings.forEach(greeting => {
+                greeting.classList.remove('active');
+            });
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffd166', '#764ba2', '#ff9e00'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Предзагрузка изображений
+        function preloadImages() {
+            const imageUrls = [
+                'https://posmotreli.su/var/www/html/images/thumb/Susanmayer.jpg/300px-Susanmayer.jpg',
+                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRpcYl_yEiF7crJA7h6KM59xXxgQkvc9crIVWLl3n9SnKekQKZhpRVbFNLiaOwbEmqyzm871vOHkNr4g6YV1Ain__7OtALmKZtuAGVEg',
+                'https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRrrcSbaRd0E7W3QnoKpW2Lq9XZMTluS5M-ehL6-82mIPALf4lBawehu3zGh_c0jGq8GUd1QvOnFFWZzofmHlUBmb17uD28_NlsOcMgDy4',
+                'https://psyh.info/wp-content/uploads/2023/07/32535.jpg',
+                'https://i.redd.it/5gnyw2fjqwwc1.jpeg'
+            ];
+
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+        }
+
+        // Создаем начальное конфетти при загрузке
+        window.addEventListener('load', function() {
+            createConfetti();
+            preloadImages();
+        });
+    </script>
+</body>
+</html>
